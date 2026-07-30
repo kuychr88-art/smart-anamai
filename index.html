@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Anamai | ระบบบริหารงานอนามัยโรงเรียน</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div id="overlay" class="overlay" hidden></div>
+
+      <aside id="sidebar" class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">SA</div>
+          <div>
+            <p class="brand-name">Smart Anamai</p>
+            <p class="brand-sub">ระบบบริหารงานอนามัยโรงเรียน</p>
+          </div>
+          <button id="close-menu" class="icon-btn only-mobile" aria-label="ปิดเมนู">
+            ✕
+          </button>
+        </div>
+
+        <nav class="nav" id="nav">
+          <button class="nav-item active" data-page="dashboard">ภาพรวม</button>
+          <button class="nav-item" data-page="students">นักเรียน</button>
+          <button class="nav-item" data-page="clinic">ห้องพยาบาล</button>
+          <button class="nav-item" data-page="screening">ตรวจสุขภาพ</button>
+          <button class="nav-item" data-page="vaccines">วัคซีน</button>
+          <button class="nav-item" data-page="reports">รายงาน</button>
+        </nav>
+
+        <div class="school-card">
+          <p class="muted">โรงเรียน</p>
+          <p class="school-name" id="school-name"></p>
+          <p class="muted small" id="school-term"></p>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <button id="open-menu" class="icon-btn only-mobile" aria-label="เปิดเมนู">
+            ☰
+          </button>
+          <div class="search-wrap hide-mobile">
+            <input
+              type="search"
+              id="global-search"
+              placeholder="ค้นหาชื่อนักเรียน รหัส หรือชั้นเรียน..."
+            />
+          </div>
+          <div class="topbar-right">
+            <button class="icon-btn" aria-label="การแจ้งเตือน">🔔</button>
+            <div class="user-chip">
+              <span class="avatar">สจ</span>
+              <div class="hide-mobile">
+                <p>สมใจ ใจดี</p>
+                <span class="muted small">พยาบาลโรงเรียน</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main id="content" class="content"></main>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
