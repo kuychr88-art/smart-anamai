@@ -1,23 +1,19 @@
 # Smart Anamai
 
-ระบบบริหารงานอนามัยโรงเรียน (เวอร์ชัน HTML สำหรับ Live Server)
+ระบบบริหารงานอนามัยโรงเรียน (ไฟล์ HTML เดียว เปิดใช้ได้ทันที)
 
-## เปิดด้วย Live Server
+## วิธีเปิด
 
-1. ติดตั้งส่วนขยาย **Live Server** ใน Cursor / VS Code
-2. คลิกขวาที่ไฟล์ `index.html`
-3. เลือก **Open with Live Server**
-4. เบราว์เซอร์จะเปิดอัตโนมัติ (เช่น `http://127.0.0.1:5500`)
+1. ดับเบิลคลิกไฟล์ `index.html`  
+   หรือคลิกขวา → **Open with Live Server**
+2. รีเฟรชหน้าเว็บ (Ctrl+F5) ถ้าเคยเปิดค้างไว้
 
-หรือดับเบิลคลิก `index.html` เพื่อเปิดในเบราว์เซอร์โดยตรงก็ได้
+> `index.html` รวม CSS และ JavaScript ไว้ในไฟล์เดียวแล้ว จึงเปิดได้แม้ไม่มี Live Server
 
 ## โครงสร้างไฟล์
 
 ```
-index.html      ← เปิดไฟล์นี้ด้วย Live Server
-css/styles.css
-js/data.js
-js/app.js
+index.html   ← เปิดไฟล์นี้
 ```
 
 ## โมดูล

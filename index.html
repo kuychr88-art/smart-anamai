@@ -10,7 +10,656 @@
       href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+:root {
+  --bg: #eef5f2;
+  --bg-deep: #e2efe9;
+  --ink: #15262b;
+  --ink-soft: #4a636b;
+  --muted: #7a9299;
+  --line: #d5e4df;
+  --teal: #0f766e;
+  --teal-deep: #0b5a54;
+  --mint: #14a39a;
+  --leaf: #2f9e6d;
+  --sky: #3b82a0;
+  --amber: #c9862a;
+  --coral: #d4654a;
+  --shadow: 0 10px 30px rgba(15, 55, 50, 0.08);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  font-family: "Sarabun", sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(20, 163, 154, 0.16), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(47, 158, 109, 0.12), transparent 50%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+}
+
+h1,
+h2,
+h3,
+.brand-name,
+.font-display {
+  font-family: "Prompt", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(21, 38, 43, 0.35);
+  backdrop-filter: blur(2px);
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1rem;
+  border-right: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+  transform: translateX(-105%);
+  transition: transform 0.3s ease;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0 0.25rem;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: "Prompt", sans-serif;
+  font-weight: 700;
+  background: linear-gradient(145deg, var(--mint), var(--teal-deep));
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.35);
+}
+
+.brand-name {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--teal-deep);
+}
+
+.brand-sub,
+.muted {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.small {
+  font-size: 0.75rem;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.nav-item {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  border-radius: 16px;
+  padding: 0.7rem 0.85rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.nav-item:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.nav-item.active {
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(15, 118, 110, 0.28);
+}
+
+.school-card {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.school-name {
+  margin: 0.35rem 0 0;
+  font-family: "Prompt", sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+}
+
+.search-wrap {
+  flex: 1;
+}
+
+.search-wrap input,
+.field,
+.select {
+  width: 100%;
+  max-width: 36rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.7rem 1rem;
+  background: #fff;
+  outline: none;
+}
+
+.search-wrap input:focus,
+.field:focus,
+.select:focus {
+  box-shadow: 0 0 0 2px rgba(20, 163, 154, 0.35);
+}
+
+.topbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 16px;
+  padding: 0.35rem 0.6rem;
+}
+
+.user-chip p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: linear-gradient(145deg, #2f9e6d, #0f766e);
+}
+
+.content {
+  padding: 1.25rem 1rem 2rem;
+  animation: rise-in 0.4s ease;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.page-header p {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 0;
+  border-radius: 16px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.28);
+}
+
+.btn-primary:hover {
+  background: var(--teal-deep);
+}
+
+.btn-ghost {
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid-2 {
+  grid-template-columns: 1fr;
+}
+
+.grid-3 {
+  grid-template-columns: 1fr;
+}
+
+.grid-4 {
+  grid-template-columns: 1fr;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stat-value {
+  margin: 0.5rem 0 0;
+  font-family: "Prompt", sans-serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.stat-unit {
+  margin-left: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.pill-ok {
+  background: #e7f7ef;
+  color: #1f7a4d;
+}
+
+.pill-warn {
+  background: #fff4e5;
+  color: #9a6700;
+}
+
+.pill-danger {
+  background: #fdecea;
+  color: #b42318;
+}
+
+.pill-info {
+  background: #e8f4f8;
+  color: #17627a;
+}
+
+.pill-neutral {
+  background: #eef2f3;
+  color: #4a636b;
+}
+
+.list-item {
+  border: 1px solid var(--line);
+  background: rgba(238, 245, 242, 0.55);
+  border-radius: 16px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.list-item + .list-item {
+  margin-top: 0.75rem;
+}
+
+.row-between {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progress {
+  height: 12px;
+  border-radius: 999px;
+  background: #dcebe6;
+  overflow: hidden;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--mint), var(--leaf));
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+th {
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 500;
+  padding: 0.85rem 1rem;
+}
+
+td {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+tr.clickable {
+  cursor: pointer;
+}
+
+tr.clickable:hover,
+tr.active {
+  background: rgba(238, 245, 242, 0.8);
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.chip.active {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.info-box {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.7rem 0.85rem;
+}
+
+.info-box p {
+  margin: 0.25rem 0 0;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.form-grid label {
+  display: block;
+}
+
+.form-grid label span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.only-mobile {
+  display: inline-flex;
+}
+
+.hide-mobile {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .content {
+    padding: 1.5rem 1.5rem 2rem;
+  }
+
+  .page-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .page-header h1 {
+    font-size: 1.9rem;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filters {
+    flex-direction: row;
+  }
+
+  .filters .field,
+  .filters .select {
+    max-width: none;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-grid .full {
+    grid-column: 1 / -1;
+  }
+
+  .list-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hide-mobile {
+    display: block;
+  }
+
+  .user-chip .hide-mobile {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transform: none;
+  }
+
+  .overlay,
+  .only-mobile {
+    display: none !important;
+  }
+
+  .content {
+    padding: 1.75rem 2rem 2.5rem;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .layout-split {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+
+  .topbar {
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+    </style>
   </head>
   <body>
     <div class="app">
@@ -72,7 +721,976 @@
       </div>
     </div>
 
-    <script src="js/data.js"></script>
-    <script src="js/app.js"></script>
+    <script>
+const schoolInfo = {
+  name: "โรงเรียนอนุบาลเมืองใหม่",
+  academicYear: "2569",
+  term: "ภาคเรียนที่ 1",
+  nurse: "พยาบาลวิชาชีพ สมใจ ใจดี",
+};
+
+const students = [
+  {
+    id: "s1",
+    studentId: "67001",
+    firstName: "ณัฐชา",
+    lastName: "สุขใจ",
+    gender: "หญิง",
+    grade: "ป.4",
+    room: "1",
+    bloodType: "O",
+    allergies: ["กุ้ง"],
+    chronicConditions: [],
+    guardianName: "นางสาวมณี สุขใจ",
+    guardianPhone: "081-234-5678",
+    healthStatus: "ปกติ",
+    heightCm: 138,
+    weightKg: 32,
+    lastCheckup: "2026-06-15",
+  },
+  {
+    id: "s2",
+    studentId: "67002",
+    firstName: "ธนากร",
+    lastName: "แสนใจเรียน",
+    gender: "ชาย",
+    grade: "ป.5",
+    room: "2",
+    bloodType: "B",
+    allergies: [],
+    chronicConditions: ["หอบหืด"],
+    guardianName: "นายวิชัย แสนใจเรียน",
+    guardianPhone: "089-111-2233",
+    healthStatus: "เฝ้าระวัง",
+    heightCm: 145,
+    weightKg: 48,
+    lastCheckup: "2026-06-15",
+  },
+  {
+    id: "s3",
+    studentId: "67003",
+    firstName: "พิมพ์ใจ",
+    lastName: "งามตา",
+    gender: "หญิง",
+    grade: "ป.3",
+    room: "1",
+    bloodType: "A",
+    allergies: ["นมวัว", "ไข่"],
+    chronicConditions: [],
+    guardianName: "นางสุดา งามตา",
+    guardianPhone: "062-445-7788",
+    healthStatus: "ต้องติดตาม",
+    heightCm: 128,
+    weightKg: 24,
+    lastCheckup: "2026-05-20",
+  },
+  {
+    id: "s4",
+    studentId: "67004",
+    firstName: "กิตติพงศ์",
+    lastName: "รุ่งเรือง",
+    gender: "ชาย",
+    grade: "ป.6",
+    room: "1",
+    bloodType: "AB",
+    allergies: [],
+    chronicConditions: [],
+    guardianName: "นางอรุณี รุ่งเรือง",
+    guardianPhone: "095-332-1100",
+    healthStatus: "ปกติ",
+    heightCm: 152,
+    weightKg: 42,
+    lastCheckup: "2026-06-15",
+  },
+  {
+    id: "s5",
+    studentId: "67005",
+    firstName: "อรปรียา",
+    lastName: "แสงทอง",
+    gender: "หญิง",
+    grade: "ป.2",
+    room: "2",
+    bloodType: "O",
+    allergies: [],
+    chronicConditions: [],
+    guardianName: "นายสมชาย แสงทอง",
+    guardianPhone: "086-778-9900",
+    healthStatus: "ปกติ",
+    heightCm: 118,
+    weightKg: 22,
+    lastCheckup: "2026-06-10",
+  },
+  {
+    id: "s6",
+    studentId: "67006",
+    firstName: "วรเมธ",
+    lastName: "ใจกล้า",
+    gender: "ชาย",
+    grade: "ป.4",
+    room: "2",
+    bloodType: "A",
+    allergies: ["ฝุ่น"],
+    chronicConditions: ["ภูมิแพ้"],
+    guardianName: "นางวรรณา ใจกล้า",
+    guardianPhone: "091-556-3344",
+    healthStatus: "เฝ้าระวัง",
+    heightCm: 140,
+    weightKg: 35,
+    lastCheckup: "2026-06-12",
+  },
+  {
+    id: "s7",
+    studentId: "67007",
+    firstName: "ชุติมา",
+    lastName: "ดีงาม",
+    gender: "หญิง",
+    grade: "ป.5",
+    room: "1",
+    bloodType: "B",
+    allergies: [],
+    chronicConditions: [],
+    guardianName: "นายประเสริฐ ดีงาม",
+    guardianPhone: "083-220-1188",
+    healthStatus: "ปกติ",
+    heightCm: 148,
+    weightKg: 40,
+    lastCheckup: "2026-06-15",
+  },
+  {
+    id: "s8",
+    studentId: "67008",
+    firstName: "พงศกร",
+    lastName: "มั่งมี",
+    gender: "ชาย",
+    grade: "ป.1",
+    room: "1",
+    bloodType: "O",
+    allergies: [],
+    chronicConditions: [],
+    guardianName: "นางสาวกานดา มั่งมี",
+    guardianPhone: "098-667-4411",
+    healthStatus: "ปกติ",
+    heightCm: 110,
+    weightKg: 19,
+    lastCheckup: "2026-06-08",
+  },
+];
+
+let clinicVisits = [
+  {
+    id: "v1",
+    studentName: "ธนากร แสนใจเรียน",
+    grade: "ป.5/2",
+    type: "เจ็บป่วย",
+    symptom: "ไข้ต่ำ ปวดหัว",
+    treatment: "วัดไข้ ให้น้ำและพัก",
+    time: "08:45",
+    nurse: "สมใจ ใจดี",
+    status: "กำลังดูแล",
+  },
+  {
+    id: "v2",
+    studentName: "ณัฐชา สุขใจ",
+    grade: "ป.4/1",
+    type: "ให้ยา",
+    symptom: "แพ้อากาศ คัดจมูก",
+    treatment: "ให้ยาแก้แพ้ตามใบสั่ง",
+    time: "09:20",
+    nurse: "สมใจ ใจดี",
+    status: "กลับห้องเรียน",
+  },
+  {
+    id: "v3",
+    studentName: "วรเมธ ใจกล้า",
+    grade: "ป.4/2",
+    type: "อุบัติเหตุ",
+    symptom: "ถลอกเข่าจากสนามเด็กเล่น",
+    treatment: "ล้างแผล ปิดพลาสเตอร์",
+    time: "10:05",
+    nurse: "สมใจ ใจดี",
+    status: "กลับห้องเรียน",
+  },
+  {
+    id: "v4",
+    studentName: "พิมพ์ใจ งามตา",
+    grade: "ป.3/1",
+    type: "ปรึกษา",
+    symptom: "คลื่นไส้หลังอาหารกลางวัน",
+    treatment: "สังเกตอาการ ติดต่อผู้ปกครอง",
+    time: "12:30",
+    nurse: "สมใจ ใจดี",
+    status: "ส่งต่อ",
+  },
+  {
+    id: "v5",
+    studentName: "ชุติมา ดีงาม",
+    grade: "ป.5/1",
+    type: "เจ็บป่วย",
+    symptom: "ปวดท้องเล็กน้อย",
+    treatment: "พักและดื่มน้ำอุ่น",
+    time: "13:15",
+    nurse: "สมใจ ใจดี",
+    status: "กลับห้องเรียน",
+  },
+];
+
+const screenings = [
+  {
+    id: "sc1",
+    title: "ตรวจสายตาภาคเรียนที่ 1",
+    type: "สายตา",
+    date: "2026-07-10",
+    totalStudents: 420,
+    completed: 386,
+    abnormal: 28,
+    status: "กำลังดำเนินการ",
+  },
+  {
+    id: "sc2",
+    title: "ตรวจสุขภาพช่องปาก",
+    type: "ฟัน",
+    date: "2026-06-20",
+    totalStudents: 420,
+    completed: 420,
+    abnormal: 95,
+    status: "เสร็จสิ้น",
+  },
+  {
+    id: "sc3",
+    title: "วัดส่วนสูง น้ำหนัก BMI",
+    type: "BMI",
+    date: "2026-06-15",
+    totalStudents: 420,
+    completed: 420,
+    abnormal: 52,
+    status: "เสร็จสิ้น",
+  },
+  {
+    id: "sc4",
+    title: "ตรวจการได้ยิน",
+    type: "หู",
+    date: "2026-08-05",
+    totalStudents: 420,
+    completed: 0,
+    abnormal: 0,
+    status: "รอดำเนินการ",
+  },
+];
+
+const vaccines = [
+  {
+    id: "vc1",
+    studentName: "พงศกร มั่งมี",
+    grade: "ป.1/1",
+    vaccine: "หัด-หัดเยอรมัน-คางทูม (MMR)",
+    dose: "เข็มที่ 2",
+    date: "2026-05-12",
+    status: "ครบแล้ว",
+  },
+  {
+    id: "vc2",
+    studentName: "อรปรียา แสงทอง",
+    grade: "ป.2/2",
+    vaccine: "คอตีบ-บาดทะยัก (dT)",
+    dose: "เข็มกระตุ้น",
+    date: "2026-04-28",
+    status: "ครบแล้ว",
+  },
+  {
+    id: "vc3",
+    studentName: "พิมพ์ใจ งามตา",
+    grade: "ป.3/1",
+    vaccine: "ไข้หวัดใหญ่",
+    dose: "ประจำปี 2569",
+    date: "2026-06-01",
+    status: "รอดose",
+    nextDue: "2026-08-15",
+  },
+  {
+    id: "vc4",
+    studentName: "ธนากร แสนใจเรียน",
+    grade: "ป.5/2",
+    vaccine: "HPV",
+    dose: "เข็มที่ 1",
+    date: "2026-03-10",
+    status: "เลยกำหนด",
+    nextDue: "2026-06-10",
+  },
+  {
+    id: "vc5",
+    studentName: "ณัฐชา สุขใจ",
+    grade: "ป.4/1",
+    vaccine: "ไข้หวัดใหญ่",
+    dose: "ประจำปี 2569",
+    date: "2026-07-01",
+    status: "ครบแล้ว",
+  },
+];
+
+const dashboardStats = {
+  totalStudents: 420,
+  visitsToday: 12,
+  watchlist: 18,
+  pendingVaccines: 7,
+  screeningProgress: 92,
+  bmiNormalPct: 78,
+};
+
+function calcBmi(heightCm, weightKg) {
+  const m = heightCm / 100;
+  return Number((weightKg / (m * m)).toFixed(1));
+}
+
+function bmiLabel(bmi) {
+  if (bmi < 18.5) return "ผอม";
+  if (bmi < 23) return "สมส่วน";
+  if (bmi < 25) return "ท้วม";
+  return "อ้วน";
+}
+
+function formatThaiDate(iso) {
+  return new Date(iso).toLocaleDateString("th-TH", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+
+const state = {
+  page: "dashboard",
+  studentQuery: "",
+  studentGrade: "ทั้งหมด",
+  selectedStudentId: students[0]?.id || "",
+  vaccineFilter: "ทั้งหมด",
+  showClinicForm: false,
+};
+
+const content = document.getElementById("content");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+document.getElementById("school-name").textContent = schoolInfo.name;
+document.getElementById("school-term").textContent =
+  `ปีการศึกษา ${schoolInfo.academicYear} · ${schoolInfo.term}`;
+
+document.getElementById("open-menu").addEventListener("click", () => {
+  sidebar.classList.add("open");
+  overlay.hidden = false;
+});
+
+document.getElementById("close-menu").addEventListener("click", closeMenu);
+overlay.addEventListener("click", closeMenu);
+
+function closeMenu() {
+  sidebar.classList.remove("open");
+  overlay.hidden = true;
+}
+
+document.getElementById("nav").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-page]");
+  if (!btn) return;
+  state.page = btn.dataset.page;
+  document.querySelectorAll(".nav-item").forEach((el) => {
+    el.classList.toggle("active", el === btn);
+  });
+  closeMenu();
+  render();
+});
+
+document.getElementById("global-search").addEventListener("input", (e) => {
+  const q = e.target.value.trim();
+  if (!q) return;
+  state.page = "students";
+  state.studentQuery = q;
+  document.querySelectorAll(".nav-item").forEach((el) => {
+    el.classList.toggle("active", el.dataset.page === "students");
+  });
+  render();
+});
+
+function pill(label, tone = "neutral") {
+  return `<span class="pill pill-${tone}">${label}</span>`;
+}
+
+function statusTone(status) {
+  if (status === "ปกติ" || status === "ครบแล้ว" || status === "เสร็จสิ้น" || status === "กลับห้องเรียน") {
+    return "ok";
+  }
+  if (
+    status === "เฝ้าระวัง" ||
+    status === "รอดose" ||
+    status === "กำลังดูแล" ||
+    status === "กำลังดำเนินการ" ||
+    status === "เจ็บป่วย"
+  ) {
+    return "warn";
+  }
+  if (
+    status === "ต้องติดตาม" ||
+    status === "เลยกำหนด" ||
+    status === "ส่งต่อ" ||
+    status === "อุบัติเหตุ"
+  ) {
+    return "danger";
+  }
+  return "info";
+}
+
+function pageHeader(title, desc, actionHtml = "") {
+  return `
+    <div class="page-header">
+      <div>
+        <h1>${title}</h1>
+        <p>${desc}</p>
+      </div>
+      ${actionHtml}
+    </div>
+  `;
+}
+
+function renderDashboard() {
+  const watch = students.filter((s) => s.healthStatus !== "ปกติ");
+  const active = screenings.find((s) => s.status === "กำลังดำเนินการ");
+  const pct = active
+    ? Math.round((active.completed / active.totalStudents) * 100)
+    : 0;
+
+  const today = new Date().toLocaleDateString("th-TH", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
+  content.innerHTML = `
+    ${pageHeader(
+      "ภาพรวมอนามัยโรงเรียน",
+      `${schoolInfo.name} · ติดตามสุขภาพนักเรียนแบบเรียลไทม์ วันนี้ ${today}`,
+      `<button class="btn btn-primary" data-go="clinic">บันทึกการเข้าห้องพยาบาล →</button>`,
+    )}
+    <div class="grid grid-4">
+      ${statCard("นักเรียนทั้งหมด", dashboardStats.totalStudents, "คน", "👥", "#e8f6f4")}
+      ${statCard("เข้าห้องพยาบาลวันนี้", dashboardStats.visitsToday, "ครั้ง", "❤️", "#fff1ea")}
+      ${statCard("กลุ่มเฝ้าระวัง", dashboardStats.watchlist, "คน", "⚠️", "#fff6e8")}
+      ${statCard("วัคซีนค้างรับ", dashboardStats.pendingVaccines, "รายการ", "💉", "#eaf4f8")}
+    </div>
+
+    <div class="grid layout-split" style="margin-top:1.25rem">
+      <section class="panel">
+        <div class="row-between" style="margin-bottom:1rem">
+          <div>
+            <h2 style="margin:0;font-family:Prompt,sans-serif;font-size:1.15rem">การเข้าใช้บริการวันนี้</h2>
+            <p class="muted" style="margin:0.25rem 0 0">รายการล่าสุดจากห้องพยาบาล</p>
+          </div>
+          <button class="btn btn-ghost" data-go="clinic" style="padding:0.4rem 0.8rem;font-size:0.85rem">ดูทั้งหมด</button>
+        </div>
+        ${clinicVisits
+          .slice(0, 4)
+          .map(
+            (v) => `
+          <div class="list-item">
+            <div>
+              <div class="row-between" style="justify-content:flex-start;gap:0.5rem">
+                <strong>${v.studentName}</strong>
+                <span class="muted small">${v.grade}</span>
+              </div>
+              <p style="margin:0.35rem 0 0;color:var(--ink-soft);font-size:0.9rem">${v.symptom}</p>
+            </div>
+            <div class="actions">
+              ${pill(v.type, statusTone(v.type))}
+              ${pill(v.status, statusTone(v.status))}
+              <span class="muted small">${v.time}</span>
+            </div>
+          </div>
+        `,
+          )
+          .join("")}
+      </section>
+
+      <div class="grid">
+        <section class="panel">
+          <h2 style="margin:0;font-family:Prompt,sans-serif;font-size:1.15rem">ความคืบหน้าการตรวจ</h2>
+          ${
+            active
+              ? `
+            <p style="color:var(--ink-soft);font-size:0.9rem">${active.title}</p>
+            <div class="row-between" style="margin:0.75rem 0 0.35rem;font-size:0.9rem">
+              <span class="muted">เสร็จแล้ว</span>
+              <strong>${active.completed}/${active.totalStudents}</strong>
+            </div>
+            <div class="progress"><span style="width:${pct}%"></span></div>
+            <p style="margin-top:0.75rem;font-size:0.9rem;color:var(--ink-soft)">
+              พบผลผิดปกติ <strong style="color:var(--coral)">${active.abnormal}</strong> คน
+            </p>
+          `
+              : `<p class="muted">ไม่มีการตรวจที่กำลังดำเนินการ</p>`
+          }
+        </section>
+        <section class="panel">
+          <h2 style="margin:0 0 1rem;font-family:Prompt,sans-serif;font-size:1.15rem">นักเรียนที่ต้องติดตาม</h2>
+          ${watch
+            .map(
+              (s) => `
+            <div class="list-item">
+              <div>
+                <strong>${s.firstName} ${s.lastName}</strong>
+                <p class="muted small" style="margin:0.2rem 0 0">
+                  ${s.grade}/${s.room}
+                  ${
+                    s.chronicConditions.length
+                      ? ` · ${s.chronicConditions.join(", ")}`
+                      : s.allergies.length
+                        ? ` · แพ้ ${s.allergies.join(", ")}`
+                        : ""
+                  }
+                </p>
+              </div>
+              ${pill(s.healthStatus, statusTone(s.healthStatus))}
+            </div>
+          `,
+            )
+            .join("")}
+        </section>
+      </div>
+    </div>
+  `;
+}
+
+function statCard(label, value, unit, icon, bg) {
+  return `
+    <section class="panel">
+      <div class="stat-top">
+        <div>
+          <p class="stat-label">${label}</p>
+          <p class="stat-value">${value}<span class="stat-unit">${unit}</span></p>
+        </div>
+        <div class="stat-icon" style="background:${bg}">${icon}</div>
+      </div>
+    </section>
+  `;
+}
+
+function renderStudents() {
+  const grades = ["ทั้งหมด", ...new Set(students.map((s) => s.grade))];
+  const filtered = students.filter((s) => {
+    const q = state.studentQuery.trim().toLowerCase();
+    const matchQ =
+      !q ||
+      s.firstName.toLowerCase().includes(q) ||
+      s.lastName.toLowerCase().includes(q) ||
+      s.studentId.includes(q);
+    const matchG =
+      state.studentGrade === "ทั้งหมด" || s.grade === state.studentGrade;
+    return matchQ && matchG;
+  });
+
+  const selected =
+    filtered.find((s) => s.id === state.selectedStudentId) || filtered[0] || null;
+
+  content.innerHTML = `
+    ${pageHeader(
+      "ทะเบียนสุขภาพนักเรียน",
+      "ค้นหาและดูประวัติสุขภาพ ภูมิแพ้ โรคประจำตัว และค่า BMI ของนักเรียน",
+    )}
+    <div class="filters">
+      <input class="field" id="student-query" value="${state.studentQuery}" placeholder="ค้นหาชื่อ หรือรหัสนักเรียน" />
+      <select class="select" id="student-grade" style="max-width:12rem">
+        ${grades
+          .map(
+            (g) =>
+              `<option value="${g}" ${state.studentGrade === g ? "selected" : ""}>${
+                g === "ทั้งหมด" ? "ทุกชั้นเรียน" : g
+              }</option>`,
+          )
+          .join("")}
+      </select>
+    </div>
+    <div class="grid layout-split">
+      <section class="panel" style="padding:0;overflow:hidden">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รหัส</th>
+                <th>ชื่อ-นามสกุล</th>
+                <th>ชั้น</th>
+                <th>BMI</th>
+                <th>สถานะ</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered
+                .map((s) => {
+                  const bmi = calcBmi(s.heightCm, s.weightKg);
+                  const active = selected && selected.id === s.id;
+                  return `
+                    <tr class="clickable ${active ? "active" : ""}" data-student="${s.id}">
+                      <td>${s.studentId}</td>
+                      <td><strong>${s.firstName} ${s.lastName}</strong></td>
+                      <td>${s.grade}/${s.room}</td>
+                      <td>${bmi} <span class="muted small">(${bmiLabel(bmi)})</span></td>
+                      <td>${pill(s.healthStatus, statusTone(s.healthStatus))}</td>
+                    </tr>
+                  `;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel">
+        ${
+          selected
+            ? `
+          <h2 style="margin:0;font-family:Prompt,sans-serif">${selected.firstName} ${selected.lastName}</h2>
+          <p class="muted">รหัส ${selected.studentId} · ${selected.grade}/${selected.room} · ${selected.gender}</p>
+          <div class="info-grid">
+            <div class="info-box"><span class="muted small">กรุ๊ปเลือด</span><p>${selected.bloodType}</p></div>
+            <div class="info-box"><span class="muted small">BMI</span><p>${calcBmi(selected.heightCm, selected.weightKg)} (${bmiLabel(calcBmi(selected.heightCm, selected.weightKg))})</p></div>
+            <div class="info-box"><span class="muted small">ส่วนสูง</span><p>${selected.heightCm} ซม.</p></div>
+            <div class="info-box"><span class="muted small">น้ำหนัก</span><p>${selected.weightKg} กก.</p></div>
+          </div>
+          <div class="info-box" style="margin-top:0.75rem"><span class="muted small">ภูมิแพ้</span><p>${selected.allergies.length ? selected.allergies.join(", ") : "ไม่มีข้อมูล"}</p></div>
+          <div class="info-box" style="margin-top:0.75rem"><span class="muted small">โรคประจำตัว</span><p>${selected.chronicConditions.length ? selected.chronicConditions.join(", ") : "ไม่มี"}</p></div>
+          <div class="info-box" style="margin-top:0.75rem;background:var(--bg)">
+            <span class="muted small">ผู้ปกครอง</span>
+            <p>${selected.guardianName}</p>
+            <a href="tel:${selected.guardianPhone}" style="color:var(--teal);font-size:0.9rem">${selected.guardianPhone}</a>
+          </div>
+        `
+            : `<p class="muted">ไม่พบข้อมูลนักเรียน</p>`
+        }
+      </section>
+    </div>
+  `;
+
+  document.getElementById("student-query").addEventListener("input", (e) => {
+    state.studentQuery = e.target.value;
+    render();
+  });
+  document.getElementById("student-grade").addEventListener("change", (e) => {
+    state.studentGrade = e.target.value;
+    render();
+  });
+  content.querySelectorAll("[data-student]").forEach((row) => {
+    row.addEventListener("click", () => {
+      state.selectedStudentId = row.dataset.student;
+      render();
+    });
+  });
+}
+
+function renderClinic() {
+  const active = clinicVisits.filter((v) => v.status === "กำลังดูแล").length;
+  const referred = clinicVisits.filter((v) => v.status === "ส่งต่อ").length;
+
+  content.innerHTML = `
+    ${pageHeader(
+      "ห้องพยาบาล",
+      "บันทึกและติดตามการเข้าใช้บริการห้องพยาบาลประจำวัน",
+      `<button class="btn btn-primary" id="toggle-clinic-form">${state.showClinicForm ? "ปิดฟอร์ม" : "+ บันทึกรายการใหม่"}</button>`,
+    )}
+    <div class="grid grid-3" style="margin-bottom:1.25rem">
+      ${statCard("รายการวันนี้", clinicVisits.length, "รายการ", "📋", "#e8f6f4")}
+      ${statCard("กำลังดูแล", active, "คน", "🩺", "#fff6e8")}
+      ${statCard("ส่งต่อ", referred, "คน", "🚑", "#fff1ea")}
+    </div>
+    ${
+      state.showClinicForm
+        ? `
+      <section class="panel" style="margin-bottom:1.25rem">
+        <h2 style="margin:0;font-family:Prompt,sans-serif;font-size:1.15rem">บันทึกการเข้าห้องพยาบาล</h2>
+        <form id="clinic-form" class="form-grid">
+          <label><span>ชื่อนักเรียน</span><input class="field" name="studentName" required placeholder="เช่น ณัฐชา สุขใจ" /></label>
+          <label><span>ชั้น/ห้อง</span><input class="field" name="grade" placeholder="เช่น ป.4/1" /></label>
+          <label><span>ประเภท</span>
+            <select class="select" name="type">
+              <option>เจ็บป่วย</option><option>อุบัติเหตุ</option><option>ให้ยา</option><option>ปรึกษา</option><option>อื่นๆ</option>
+            </select>
+          </label>
+          <label><span>อาการ</span><input class="field" name="symptom" required placeholder="อาการหลัก" /></label>
+          <label class="full"><span>การดูแลเบื้องต้น</span><input class="field" name="treatment" placeholder="เช่น ให้พัก วัดไข้" /></label>
+          <div class="actions full">
+            <button class="btn btn-primary" type="submit">บันทึก</button>
+            <button class="btn btn-ghost" type="button" id="cancel-clinic">ยกเลิก</button>
+          </div>
+        </form>
+      </section>
+    `
+        : ""
+    }
+    ${clinicVisits
+      .map(
+        (v) => `
+      <section class="panel" style="margin-bottom:0.75rem">
+        <div class="row-between">
+          <div>
+            <div class="actions" style="margin-bottom:0.35rem">
+              <h3 style="margin:0;font-family:Prompt,sans-serif">${v.studentName}</h3>
+              <span class="muted small">${v.grade}</span>
+              ${pill(v.type, statusTone(v.type))}
+            </div>
+            <p style="margin:0.25rem 0;font-size:0.9rem"><strong>อาการ:</strong> ${v.symptom}</p>
+            <p style="margin:0.25rem 0;font-size:0.9rem"><strong>การดูแล:</strong> ${v.treatment}</p>
+            <p class="muted small">${v.time} · พยาบาล ${v.nurse}</p>
+          </div>
+          <div class="actions">
+            ${pill(v.status, statusTone(v.status))}
+            ${
+              v.status === "กำลังดูแล"
+                ? `
+              <button class="btn btn-ghost" style="padding:0.35rem 0.7rem;font-size:0.8rem" data-status="${v.id}|กลับห้องเรียน">กลับห้องเรียน</button>
+              <button class="btn btn-ghost" style="padding:0.35rem 0.7rem;font-size:0.8rem;color:var(--coral);border-color:#f3c4bc;background:#fff5f3" data-status="${v.id}|ส่งต่อ">ส่งต่อ</button>
+            `
+                : ""
+            }
+          </div>
+        </div>
+      </section>
+    `,
+      )
+      .join("")}
+  `;
+
+  document.getElementById("toggle-clinic-form")?.addEventListener("click", () => {
+    state.showClinicForm = !state.showClinicForm;
+    render();
+  });
+
+  document.getElementById("cancel-clinic")?.addEventListener("click", () => {
+    state.showClinicForm = false;
+    render();
+  });
+
+  document.getElementById("clinic-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const now = new Date();
+    clinicVisits = [
+      {
+        id: `v${Date.now()}`,
+        studentName: String(fd.get("studentName")).trim(),
+        grade: String(fd.get("grade")).trim() || "-",
+        type: String(fd.get("type")),
+        symptom: String(fd.get("symptom")).trim(),
+        treatment: String(fd.get("treatment")).trim() || "รอประเมิน",
+        time: now.toLocaleTimeString("th-TH", {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+        nurse: "สมใจ ใจดี",
+        status: "กำลังดูแล",
+      },
+      ...clinicVisits,
+    ];
+    state.showClinicForm = false;
+    render();
+  });
+
+  content.querySelectorAll("[data-status]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [id, status] = btn.dataset.status.split("|");
+      clinicVisits = clinicVisits.map((v) =>
+        v.id === id ? { ...v, status } : v,
+      );
+      render();
+    });
+  });
+}
+
+function renderScreening() {
+  content.innerHTML = `
+    ${pageHeader(
+      "ตรวจสุขภาพ",
+      "วางแผนและติดตามความคืบหน้าการตรวจสุขภาพประจำปี เช่น สายตา ฟัน หู และ BMI",
+    )}
+    <div class="grid grid-2">
+      ${screenings
+        .map((item) => {
+          const pct = Math.round((item.completed / item.totalStudents) * 100);
+          return `
+          <section class="panel">
+            <div class="row-between">
+              <div>
+                <div class="actions">
+                  <h2 style="margin:0;font-family:Prompt,sans-serif;font-size:1.1rem">${item.title}</h2>
+                  ${pill(item.type, "info")}
+                </div>
+                <p class="muted" style="margin-top:0.5rem">${formatThaiDate(item.date)}</p>
+              </div>
+              ${pill(item.status, statusTone(item.status))}
+            </div>
+            <div class="row-between" style="margin:1rem 0 0.35rem;font-size:0.9rem">
+              <span class="muted">ความคืบหน้า</span>
+              <strong>${item.completed}/${item.totalStudents} (${pct}%)</strong>
+            </div>
+            <div class="progress"><span style="width:${pct}%"></span></div>
+            <div class="grid grid-2" style="margin-top:1rem">
+              <div class="info-box" style="background:var(--bg)">
+                <span class="muted small">ตรวจแล้ว</span>
+                <p style="font-family:Prompt,sans-serif;font-size:1.3rem">${item.completed}</p>
+              </div>
+              <div class="info-box" style="background:var(--bg)">
+                <span class="muted small">ผลผิดปกติ</span>
+                <p style="font-family:Prompt,sans-serif;font-size:1.3rem;color:var(--coral)">${item.abnormal}</p>
+              </div>
+            </div>
+          </section>
+        `;
+        })
+        .join("")}
+    </div>
+  `;
+}
+
+function renderVaccines() {
+  const filters = ["ทั้งหมด", "ครบแล้ว", "รอดose", "เลยกำหนด"];
+  const counts = Object.fromEntries(
+    filters.map((f) => [
+      f,
+      f === "ทั้งหมด"
+        ? vaccines.length
+        : vaccines.filter((v) => v.status === f).length,
+    ]),
+  );
+  const list =
+    state.vaccineFilter === "ทั้งหมด"
+      ? vaccines
+      : vaccines.filter((v) => v.status === state.vaccineFilter);
+
+  content.innerHTML = `
+    ${pageHeader(
+      "วัคซีน",
+      "ติดตามประวัติการรับวัคซีน กำหนดเข็มถัดไป และรายการที่เลยกำหนด",
+    )}
+    <div class="chip-row">
+      ${filters
+        .map(
+          (f) =>
+            `<button class="chip ${state.vaccineFilter === f ? "active" : ""}" data-vfilter="${f}">${f} (${counts[f]})</button>`,
+        )
+        .join("")}
+    </div>
+    ${list
+      .map(
+        (item) => `
+      <section class="panel" style="margin-bottom:0.75rem">
+        <div class="row-between">
+          <div>
+            <div class="actions">
+              <h3 style="margin:0;font-family:Prompt,sans-serif">${item.studentName}</h3>
+              <span class="muted small">${item.grade}</span>
+            </div>
+            <p style="margin:0.35rem 0;font-size:0.9rem;color:var(--ink-soft)">${item.vaccine} · ${item.dose}</p>
+            <p class="muted small">
+              วันที่รับ: ${formatThaiDate(item.date)}
+              ${item.nextDue ? ` · นัดถัดไป: ${formatThaiDate(item.nextDue)}` : ""}
+            </p>
+          </div>
+          ${pill(item.status, statusTone(item.status))}
+        </div>
+      </section>
+    `,
+      )
+      .join("")}
+  `;
+
+  content.querySelectorAll("[data-vfilter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.vaccineFilter = btn.dataset.vfilter;
+      render();
+    });
+  });
+}
+
+function renderReports() {
+  const watchCount = students.filter((s) => s.healthStatus !== "ปกติ").length;
+  const doneScreenings = screenings.filter((s) => s.status === "เสร็จสิ้น").length;
+  const pendingVaccines = vaccines.filter((v) => v.status !== "ครบแล้ว").length;
+
+  const reports = [
+    {
+      title: "สรุปการเข้าห้องพยาบาลรายวัน",
+      desc: "จำนวนครั้ง อาการ และการดูแลเบื้องต้น",
+      meta: `${clinicVisits.length} รายการวันนี้`,
+    },
+    {
+      title: "รายงานกลุ่มเฝ้าระวังสุขภาพ",
+      desc: "นักเรียนที่มีโรคประจำตัว ภูมิแพ้ หรือสถานะต้องติดตาม",
+      meta: `${watchCount} คน`,
+    },
+    {
+      title: "ความคืบหน้าการตรวจสุขภาพ",
+      desc: "สรุปผลการตรวจสายตา ฟัน หู และ BMI",
+      meta: `${doneScreenings}/${screenings.length} กิจกรรมเสร็จ`,
+    },
+    {
+      title: "สถานะวัคซีน",
+      desc: "ครบกำหนด / รอดose / เลยกำหนด",
+      meta: `${pendingVaccines} รายการค้าง`,
+    },
+  ];
+
+  content.innerHTML = `
+    ${pageHeader(
+      "รายงาน",
+      `ส่งออกรายงานอนามัยสำหรับ ${schoolInfo.name} ปีการศึกษา ${schoolInfo.academicYear}`,
+    )}
+    <div class="grid grid-3" style="margin-bottom:1.25rem">
+      ${statCard("อัตรา BMI สมส่วน", dashboardStats.bmiNormalPct, "%", "📊", "#e8f6f4")}
+      ${statCard("ความคืบหน้าการตรวจรวม", dashboardStats.screeningProgress, "%", "✅", "#eaf4f8")}
+      ${statCard("วัคซีนค้างรับ", dashboardStats.pendingVaccines, "รายการ", "💉", "#fff6e8")}
+    </div>
+    <div class="grid grid-2">
+      ${reports
+        .map(
+          (r) => `
+        <section class="panel">
+          <h2 style="margin:0;font-family:Prompt,sans-serif;font-size:1.1rem">${r.title}</h2>
+          <p style="color:var(--ink-soft);font-size:0.9rem">${r.desc}</p>
+          <p class="muted small">${r.meta}</p>
+          <div class="actions" style="margin-top:1rem">
+            <button class="btn btn-primary" style="font-size:0.8rem;padding:0.5rem 0.8rem" onclick="alert('โหมดสาธิต: ยังไม่เชื่อมต่อระบบดาวน์โหลดจริง')">ดาวน์โหลด PDF</button>
+            <button class="btn btn-ghost" style="font-size:0.8rem;padding:0.5rem 0.8rem" onclick="window.print()">พิมพ์</button>
+          </div>
+        </section>
+      `,
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function bindGoButtons() {
+  content.querySelectorAll("[data-go]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.page = btn.dataset.go;
+      document.querySelectorAll(".nav-item").forEach((el) => {
+        el.classList.toggle("active", el.dataset.page === state.page);
+      });
+      render();
+    });
+  });
+}
+
+function render() {
+  content.classList.remove("content");
+  void content.offsetWidth;
+  content.classList.add("content");
+
+  if (state.page === "dashboard") renderDashboard();
+  else if (state.page === "students") renderStudents();
+  else if (state.page === "clinic") renderClinic();
+  else if (state.page === "screening") renderScreening();
+  else if (state.page === "vaccines") renderVaccines();
+  else if (state.page === "reports") renderReports();
+
+  bindGoButtons();
+}
+
+render();
+
+    </script>
   </body>
 </html>
